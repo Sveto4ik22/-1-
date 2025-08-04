@@ -1,0 +1,40 @@
+<script>
+  let storedPassword = "67778456786786767"; 
+  let username = "";
+  
+  function login() {
+    username = document.getElementById("username-input").value;
+    var password = document.getElementById("password-input").value;
+    
+    if (password === storedPassword) {
+      document.getElementById("login-status").innerHTML = "You logged in successfully!";
+      document.getElementById("username-display").innerHTML = `Username: ${username}`;
+      document.getElementById("login-form").style.display = "none";
+      document.getElementById("logged-in-section").style.display = "block";
+    } else {
+      document.getElementById("password-input").style.color = "red";
+      document.getElementById("login-status").innerHTML = "Password is incorrect.";
+    }
+  }
+  
+  function restart() {
+    document.getElementById("login-form").style.display = "block";
+    document.getElementById("logged-in-section").style.display = "none";
+    document.getElementById("username-input").value = "";
+    document.getElementById("password-input").value = "";
+    document.getElementById("password-input").style.color = "black";
+    document.getElementById("login-status").innerHTML = "";
+  }
+</script>
+<!-- Add this to the HTML body -->
+<h1>Welcome to this website!</h1>
+<div id="login-form">
+  <input id="username-input" type="text" placeholder="Enter username">
+  <input id="password-input" type="password" placeholder="Enter password">
+  <button onclick="login()">Login</button>
+  <p id="login-status"></p>
+</div>
+<div id="logged-in-section" style="display: none;">
+  <p id="username-display"></p>
+  <button onclick="restart()">Restart</button>
+</div>
